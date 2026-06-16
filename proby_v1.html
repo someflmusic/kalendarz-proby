@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Próby — Broken Radio</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --bg: #ffffff; --bg2: #f5f5f3; --bg3: #ebebea;
+    --text: #1a1a18; --text2: #6b6b66;
+    --border: rgba(0,0,0,0.1); --border2: rgba(0,0,0,0.2);
+    --green-bg: #EAF3DE; --green-border: #97C459; --green-text: #3B6D11;
+    --red-bg: #FCEBEB; --red-border: #F09595; --red-text: #A32D2D;
+    --amber-bg: #FAEEDA; --amber-border: #FAC775; --amber-text: #854F0B;
+    --accent: #1D9E75;
+    --radius: 8px; --radius-lg: 12px;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #1c1c1a; --bg2: #262624; --bg3: #303030;
+      --text: #f0f0ee; --text2: #8a8a85;
+      --border: rgba(255,255,255,0.08); --border2: rgba(255,255,255,0.18);
+      --green-bg: #27500A; --green-border: #639922; --green-text: #C0DD97;
+      --red-bg: #791F1F; --red-border: #E24B4A; --red-text: #F7C1C1;
+      --amber-bg: #633806; --amber-border: #EF9F27; --amber-text: #FAC775;
+    }
+  }
+
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; background: var(--bg); color: var(--text); min-height: 100vh; }
+  .page { max-width: 100%; padding: 2rem 1.5rem 4rem; }
+
+  .top-bar { display: flex; align-items: flex-start; justify-content: space-between; flex-wrap: wrap; gap: 16px; margin-bottom: 2rem; }
+  .brand { display: flex; align-items: center; gap: 12px; }
+  .brand-icon { width: 44px; height: 44px; border-radius: 10px; background: var(--accent); display: flex; align-items: center; justify-content: center; color: white; font-size: 22px; flex-shrink: 0; }
+  .brand-name { font-size: 12px; color: var(--accent); font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; margin-bottom: 1px; }
+  .brand-title { font-size: 20px; font-weight: 600; color: var(--text); }
+  .brand-sub { font-size: 13px; color: var(--text2); margin-top: 2px; }
+
+  .legend { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }
+  .leg { display: flex; align-items: center; gap: 5px; font-size: 12px; color: var(--text2); }
+  .leg-dot { width: 13px; height: 13px; border-radius: 3px; flex-shrink: 0; }
+  .dot-yes { background: #639922; }
+  .dot-no { background: #E24B4A; }
+  .dot-maybe { background: #BA7517; }
+  .dot-empty { background: var(--bg2); border: 0.5px solid var(--border2); }
+
+  .conn-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--text2); flex-shrink: 0; transition: background 0.3s; }
+  .conn-dot.live { background: var(--accent); }
+  .conn-label { font-size: 12px; color: var(--text2); }
+
+  .nav-bar { display: flex; align-items: center; gap: 0; margin-bottom: 1.5rem; flex-wrap: wrap; gap: 12px; }
+  .year-group { display: flex; flex-direction: column; gap: 6px; }
+  .year-label { font-size: 11px; font-weight: 500; color: var(--text2); text-transform: uppercase; letter-spacing: 0.06em; padding-left: 2px; }
+  .month-tabs { display: flex; gap: 6px; flex-wrap: wrap; }
+  .tab { padding: 6px 14px; font-size: 13px; border-radius: var(--radius); border: 0.5px solid var(--border2); background: none; color: var(--text2); cursor: pointer; font-family: inherit; transition: background 0.12s; white-space: nowrap; }
+  .tab:hover { background: var(--bg2); }
+  .tab.active { background: var(--bg); color: var(--text); border-color: var(--accent); font-weight: 500; box-shadow: 0 1px 4px rgba(0,0,0,0.07); }
+  .tab.past { opacity: 0.5; }
+
+  .table-wrap { overflow-x: auto; border: 0.5px solid var(--border); border-radius: var(--radius-lg); }
+  table { border-collapse: collapse; min-width: 100%; }
+
+  thead th { font-size: 11px; font-weight: 500; color: var(--text2); text-transform: uppercase; letter-spacing: 0.04em; padding: 10px 3px; text-align: center; white-space: nowrap; border-bottom: 0.5px solid var(--border); background: var(--bg2); }
+  thead th.name-col { text-align: left; padding-left: 16px; min-width: 145px; position: sticky; left: 0; background: var(--bg2); z-index: 2; }
+
+  tbody tr { border-top: 0.5px solid var(--border); transition: background 0.1s; }
+  tbody tr:hover td { background: var(--bg2); }
+  tbody tr:hover td.name-cell { background: var(--bg2); }
+
+  td { padding: 4px 3px; }
+  td.name-cell { font-size: 13px; padding: 6px 8px 6px 16px; white-space: nowrap; position: sticky; left: 0; background: var(--bg); z-index: 1; }
+  .name-first { font-weight: 500; color: var(--text); }
+  .name-last { color: var(--text2); font-size: 12px; }
+
+  .cell-btn { width: 32px; height: 32px; border-radius: 6px; border: 0.5px solid var(--border); background: var(--bg2); cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 13px; transition: transform 0.1s, background 0.15s; margin: auto; }
+  .cell-btn:hover { transform: scale(1.15); border-color: var(--border2); }
+  .cell-btn.yes   { background: var(--green-bg);  border-color: var(--green-border);  color: var(--green-text); }
+  .cell-btn.no    { background: var(--red-bg);    border-color: var(--red-border);    color: var(--red-text); }
+  .cell-btn.maybe { background: var(--amber-bg);  border-color: var(--amber-border);  color: var(--amber-text); }
+
+  .day-num  { font-size: 13px; font-weight: 500; color: var(--text); display: block; }
+  .day-name { font-size: 10px; color: var(--text2); display: block; }
+  .weekend .day-num { color: var(--text2); }
+  .today-col .day-num { color: var(--accent); font-weight: 700; }
+
+  .summary-row td { padding-top: 8px; padding-bottom: 8px; border-top: 0.5px solid var(--border2); background: var(--bg2); }
+  .summary-row td.name-cell { font-size: 11px; color: var(--text2); font-weight: 500; background: var(--bg2); }
+  .bar-wrap { height: 5px; border-radius: 3px; background: var(--border2); margin-top: 4px; }
+  .bar-fill { height: 100%; border-radius: 3px; background: #639922; transition: width 0.3s; }
+  .bar-count { font-size: 10px; text-align: center; color: var(--text2); display: block; }
+
+  .hint { font-size: 12px; color: var(--text2); margin-top: 1.5rem; display: flex; align-items: center; gap: 6px; }
+
+  .loading-overlay { position: fixed; inset: 0; background: var(--bg); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; z-index: 100; transition: opacity 0.3s; }
+  .loading-overlay.hidden { opacity: 0; pointer-events: none; }
+  .spinner { width: 32px; height: 32px; border: 2px solid var(--border2); border-top-color: var(--accent); border-radius: 50%; animation: spin 0.7s linear infinite; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .loading-text { font-size: 14px; color: var(--text2); }
+</style>
+</head>
+<body>
+
+<div class="loading-overlay" id="loading">
+  <div class="spinner"></div>
+  <div class="loading-text">Łączenie z bazą danych…</div>
+</div>
+
+<div class="page">
+  <div class="top-bar">
+    <div class="brand">
+      <div class="brand-icon"><i class="ti ti-music"></i></div>
+      <div>
+        <div class="brand-name">Broken Radio</div>
+        <div class="brand-title">Dostępność na próby</div>
+        <div class="brand-sub">Kliknij komórkę: brak → ✓ mogę → ✕ nie mogę → ? może</div>
+      </div>
+    </div>
+    <div style="display:flex;flex-direction:column;align-items:flex-end;gap:10px;">
+      <div class="legend">
+        <div class="leg"><div class="leg-dot dot-yes"></div> Mogę</div>
+        <div class="leg"><div class="leg-dot dot-no"></div> Nie mogę</div>
+        <div class="leg"><div class="leg-dot dot-maybe"></div> Może</div>
+        <div class="leg"><div class="leg-dot dot-empty"></div> Brak</div>
+      </div>
+      <div style="display:flex;align-items:center;gap:6px;">
+        <div class="conn-dot" id="conn-dot"></div>
+        <span class="conn-label" id="conn-label">Łączenie…</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="nav-bar" id="nav-bar"></div>
+
+  <div class="table-wrap">
+    <table>
+      <thead id="grid-head"></thead>
+      <tbody id="grid-body"></tbody>
+    </table>
+  </div>
+
+  <p class="hint"><i class="ti ti-users"></i> Zmiany są widoczne dla wszystkich w czasie rzeczywistym.</p>
+</div>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
+import { getDatabase, ref, onValue, set } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-database.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyC8hA0a2hL0jHZ19aPuiWyNxL1Zp1Sh5cs",
+  authDomain: "proby-broken-radio.firebaseapp.com",
+  databaseURL: "https://proby-broken-radio-default-rtdb.europe-west1.firebasedatabase.app",
+  projectId: "proby-broken-radio",
+  storageBucket: "proby-broken-radio.firebasestorage.app",
+  messagingSenderId: "847277717973",
+  appId: "1:847277717973:web:8c4b7de47034679f38a55c"
+};
+
+const app = initializeApp(firebaseConfig);
+const db = getDatabase(app);
+
+const MEMBERS = [
+  { first: "Julia",     last: "Dziewiel" },
+  { first: "Julek",     last: "Jobke" },
+  { first: "Dominika",  last: "Maik" },
+  { first: "Tomasz",    last: "Nowak" },
+  { first: "Oktawia",   last: "Paszkowska" },
+  { first: "Jakub",     last: "Stopa" },
+  { first: "Remigiusz", last: "Stopa" },
+];
+
+const DAY_PL = ["nd","pn","wt","śr","cz","pt","sb"];
+const MONTH_NAMES = ["Styczeń","Luty","Marzec","Kwiecień","Maj","Czerwiec","Lipiec","Sierpień","Wrzesień","Październik","Listopad","Grudzień"];
+const STATES = [null, "yes", "no", "maybe"];
+const ICONS  = { yes:"✓", no:"✕", maybe:"?" };
+
+const now = new Date();
+const START_YEAR = now.getFullYear();
+const START_MONTH = now.getMonth();
+
+const MONTHS = [];
+for (let y = 2026; y <= 2027; y++) {
+  for (let m = 0; m < 12; m++) {
+    if (y === 2026 && m < 5) continue;
+    MONTHS.push({ year: y, month: m });
+  }
+}
+
+let currentIdx = 0;
+const todayY = now.getFullYear(), todayM = now.getMonth();
+MONTHS.forEach((mo, i) => {
+  if (mo.year === todayY && mo.month === todayM) currentIdx = i;
+});
+
+let availability = {};
+
+function getDays(year, month) {
+  const days = [], d = new Date(year, month, 1);
+  while (d.getMonth() === month) { days.push(new Date(d)); d.setDate(d.getDate()+1); }
+  return days;
+}
+function dk(d) {
+  return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+}
+
+function buildNav() {
+  const nav = document.getElementById("nav-bar");
+  const years = [...new Set(MONTHS.map(m => m.year))];
+  nav.innerHTML = years.map(y => {
+    const months = MONTHS.filter(m => m.year === y);
+    const tabs = months.map(m => {
+      const i = MONTHS.indexOf(m);
+      const isPast = m.year < todayY || (m.year === todayY && m.month < todayM);
+      return `<button class="tab ${i === currentIdx ? 'active' : ''} ${isPast ? 'past' : ''}" onclick="window.switchMonth(${i})">${MONTH_NAMES[m.month]}</button>`;
+    }).join("");
+    return `<div class="year-group"><div class="year-label">${y}</div><div class="month-tabs">${tabs}</div></div>`;
+  }).join("");
+}
+
+function render() {
+  buildNav();
+  const { year, month } = MONTHS[currentIdx];
+  const days = getDays(year, month);
+  const todayStr = dk(new Date());
+
+  let hh = "<tr><th class='name-col'>Członek</th>";
+  days.forEach(d => {
+    const dow = d.getDay(), isW = dow===0||dow===6, isT = dk(d)===todayStr;
+    hh += `<th class="${isW?"weekend":""} ${isT?"today-col":""}"><span class="day-num">${d.getDate()}</span><span class="day-name">${DAY_PL[dow]}</span></th>`;
+  });
+  hh += "</tr>";
+  document.getElementById("grid-head").innerHTML = hh;
+
+  let bh = "";
+  MEMBERS.forEach((m, mi) => {
+    bh += `<tr><td class="name-cell"><span class="name-first">${m.first}</span> <span class="name-last">${m.last}</span></td>`;
+    days.forEach(d => {
+      const ds = dk(d), key = ds+"_"+mi, state = availability[key]||null;
+      bh += `<td><button class="cell-btn ${state||""}" onclick="window.cycleState('${ds}',${mi})">${state?ICONS[state]:""}</button></td>`;
+    });
+    bh += "</tr>";
+  });
+
+  bh += "<tr class='summary-row'><td class='name-cell'>Dostępnych</td>";
+  days.forEach(d => {
+    const ds = dk(d);
+    let yes = 0;
+    MEMBERS.forEach((_,mi) => { if(availability[ds+"_"+mi]==="yes") yes++; });
+    const pct = Math.round((yes/MEMBERS.length)*100);
+    bh += `<td><span class="bar-count">${yes}/${MEMBERS.length}</span><div class="bar-wrap"><div class="bar-fill" style="width:${pct}%"></div></div></td>`;
+  });
+  bh += "</tr>";
+
+  document.getElementById("grid-body").innerHTML = bh;
+}
+
+window.switchMonth = function(idx) {
+  currentIdx = idx;
+  render();
+  window.scrollTo({ top: 0, behavior: "smooth" });
+};
+
+window.cycleState = function(dateStr, mi) {
+  const key = dateStr+"_"+mi;
+  const cur = availability[key]||null;
+  const next = STATES[(STATES.indexOf(cur)+1) % STATES.length];
+  set(ref(db, "availability/"+key), next === null ? null : next);
+};
+
+const connDot   = document.getElementById("conn-dot");
+const connLabel = document.getElementById("conn-label");
+const loading   = document.getElementById("loading");
+let loaded = false;
+
+onValue(ref(db, "availability"), (snapshot) => {
+  availability = snapshot.val() || {};
+  render();
+  if (!loaded) {
+    loaded = true;
+    loading.classList.add("hidden");
+    setTimeout(() => loading.remove(), 400);
+    connDot.classList.add("live");
+    connLabel.textContent = "Na żywo";
+  }
+}, (error) => {
+  connLabel.textContent = "Błąd połączenia";
+  console.error(error);
+});
+</script>
+</body>
+</html>
