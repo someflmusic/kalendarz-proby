@@ -50,14 +50,22 @@
   .conn-dot.live { background: var(--accent); }
   .conn-label { font-size: 12px; color: var(--text2); }
 
-  .nav-bar { display: flex; align-items: center; gap: 0; margin-bottom: 1.5rem; flex-wrap: wrap; gap: 12px; }
-  .year-group { display: flex; flex-direction: column; gap: 6px; }
-  .year-label { font-size: 11px; font-weight: 500; color: var(--text2); text-transform: uppercase; letter-spacing: 0.06em; padding-left: 2px; }
-  .month-tabs { display: flex; gap: 6px; flex-wrap: wrap; }
-  .tab { padding: 6px 14px; font-size: 13px; border-radius: var(--radius); border: 0.5px solid var(--border2); background: none; color: var(--text2); cursor: pointer; font-family: inherit; transition: background 0.12s; white-space: nowrap; }
+  .nav-bar { display: flex; align-items: center; gap: 8px; margin-bottom: 1.5rem; }
+  .nav-arrow { width: 34px; height: 34px; border-radius: var(--radius); border: 0.5px solid var(--border2); background: none; color: var(--text2); cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 16px; flex-shrink: 0; transition: background 0.12s; }
+  .nav-arrow:hover:not(:disabled) { background: var(--bg2); color: var(--text); }
+  .nav-arrow:disabled { opacity: 0.3; cursor: default; }
+  .month-tabs { display: flex; gap: 6px; flex: 1; }
+  .tab { flex: 1; padding: 8px 6px; font-size: 13px; border-radius: var(--radius); border: 0.5px solid var(--border2); background: none; color: var(--text2); cursor: pointer; font-family: inherit; transition: background 0.12s, border-color 0.12s; white-space: nowrap; text-align: center; line-height: 1.3; }
   .tab:hover { background: var(--bg2); }
-  .tab.active { background: var(--bg); color: var(--text); border-color: var(--accent); font-weight: 500; box-shadow: 0 1px 4px rgba(0,0,0,0.07); }
-  .tab.past { opacity: 0.5; }
+  .tab .tab-year { font-size: 10px; display: block; opacity: 0.7; margin-bottom: 1px; }
+  .tab .tab-month { font-size: 13px; font-weight: 500; display: block; }
+  .tab.past { opacity: 0.45; }
+  .tab.active { background: var(--bg); color: var(--text); border-color: var(--accent); font-weight: 500; box-shadow: 0 1px 6px rgba(0,0,0,0.08); }
+  .tab.current-month { border-color: var(--accent); color: var(--accent); }
+  .tab.current-month .tab-month { color: var(--accent); }
+  .tab.active.current-month { background: var(--accent); color: white; border-color: var(--accent); }
+  .tab.active.current-month .tab-month,
+  .tab.active.current-month .tab-year { color: white; }
 
   .table-wrap { overflow-x: auto; border: 0.5px solid var(--border); border-radius: var(--radius-lg); }
   table { border-collapse: collapse; min-width: 100%; }
@@ -131,7 +139,15 @@
     </div>
   </div>
 
-  <div class="nav-bar" id="nav-bar"></div>
+  <div class="nav-bar">
+    <button class="nav-arrow" id="btn-prev" onclick="window.shiftWindow(-1)" title="Poprzednie miesiące">
+      <i class="ti ti-chevron-left"></i>
+    </button>
+    <div class="month-tabs" id="month-tabs"></div>
+    <button class="nav-arrow" id="btn-next" onclick="window.shiftWindow(1)" title="Następne miesiące">
+      <i class="ti ti-chevron-right"></i>
+    </button>
+  </div>
 
   <div class="table-wrap">
     <table>
@@ -174,10 +190,7 @@ const DAY_PL = ["nd","pn","wt","śr","cz","pt","sb"];
 const MONTH_NAMES = ["Styczeń","Luty","Marzec","Kwiecień","Maj","Czerwiec","Lipiec","Sierpień","Wrzesień","Październik","Listopad","Grudzień"];
 const STATES = [null, "yes", "no", "maybe"];
 const ICONS  = { yes:"✓", no:"✕", maybe:"?" };
-
-const now = new Date();
-const START_YEAR = now.getFullYear();
-const START_MONTH = now.getMonth();
+const WINDOW_SIZE = 4;
 
 const MONTHS = [];
 for (let y = 2026; y <= 2027; y++) {
@@ -187,12 +200,15 @@ for (let y = 2026; y <= 2027; y++) {
   }
 }
 
-let currentIdx = 0;
+const now = new Date();
 const todayY = now.getFullYear(), todayM = now.getMonth();
+
+let currentIdx = 0;
 MONTHS.forEach((mo, i) => {
   if (mo.year === todayY && mo.month === todayM) currentIdx = i;
 });
 
+let windowStart = Math.max(0, currentIdx - 1);
 let availability = {};
 
 function getDays(year, month) {
@@ -205,17 +221,25 @@ function dk(d) {
 }
 
 function buildNav() {
-  const nav = document.getElementById("nav-bar");
-  const years = [...new Set(MONTHS.map(m => m.year))];
-  nav.innerHTML = years.map(y => {
-    const months = MONTHS.filter(m => m.year === y);
-    const tabs = months.map(m => {
-      const i = MONTHS.indexOf(m);
-      const isPast = m.year < todayY || (m.year === todayY && m.month < todayM);
-      return `<button class="tab ${i === currentIdx ? 'active' : ''} ${isPast ? 'past' : ''}" onclick="window.switchMonth(${i})">${MONTH_NAMES[m.month]}</button>`;
-    }).join("");
-    return `<div class="year-group"><div class="year-label">${y}</div><div class="month-tabs">${tabs}</div></div>`;
+  const tabs = document.getElementById("month-tabs");
+  const visibleEnd = Math.min(windowStart + WINDOW_SIZE, MONTHS.length);
+  const visibleMonths = MONTHS.slice(windowStart, visibleEnd);
+  tabs.innerHTML = visibleMonths.map((mo, vi) => {
+    const i = windowStart + vi;
+    const isPast = mo.year < todayY || (mo.year === todayY && mo.month < todayM);
+    const isCurrent = mo.year === todayY && mo.month === todayM;
+    const isActive = i === currentIdx;
+    let cls = "tab";
+    if (isPast) cls += " past";
+    if (isCurrent) cls += " current-month";
+    if (isActive) cls += " active";
+    return `<button class="${cls}" onclick="window.switchMonth(${i})">
+      <span class="tab-year">${mo.year}</span>
+      <span class="tab-month">${MONTH_NAMES[mo.month]}</span>
+    </button>`;
   }).join("");
+  document.getElementById("btn-prev").disabled = windowStart === 0;
+  document.getElementById("btn-next").disabled = windowStart + WINDOW_SIZE >= MONTHS.length;
 }
 
 function render() {
@@ -251,14 +275,20 @@ function render() {
     bh += `<td><span class="bar-count">${yes}/${MEMBERS.length}</span><div class="bar-wrap"><div class="bar-fill" style="width:${pct}%"></div></div></td>`;
   });
   bh += "</tr>";
-
   document.getElementById("grid-body").innerHTML = bh;
 }
 
 window.switchMonth = function(idx) {
   currentIdx = idx;
+  if (currentIdx < windowStart) windowStart = currentIdx;
+  if (currentIdx >= windowStart + WINDOW_SIZE) windowStart = currentIdx - WINDOW_SIZE + 1;
   render();
   window.scrollTo({ top: 0, behavior: "smooth" });
+};
+
+window.shiftWindow = function(dir) {
+  windowStart = Math.max(0, Math.min(windowStart + dir, MONTHS.length - WINDOW_SIZE));
+  render();
 };
 
 window.cycleState = function(dateStr, mi) {
