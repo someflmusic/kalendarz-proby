@@ -81,7 +81,7 @@
   .tab.active.current-month .tab-month, .tab.active.current-month .tab-year { color: white; }
   .table-wrap { overflow-x: auto; border: 0.5px solid var(--border); border-radius: var(--radius-lg); }
   table { border-collapse: collapse; min-width: 100%; }
-  thead th { font-size: 11px; font-weight: 500; color: var(--text2); text-transform: uppercase; letter-spacing: 0.04em; padding: 10px 3px; text-align: center; white-space: nowrap; border-bottom: 0.5px solid var(--border); background: var(--bg2); }
+  thead th { font-size: 11px; font-weight: 500; color: var(--text2); text-transform: uppercase; letter-spacing: 0.04em; padding: 8px 3px 6px; text-align: center; white-space: nowrap; border-bottom: 0.5px solid var(--border); background: var(--bg2); }
   thead th.name-col { text-align: left; padding-left: 16px; min-width: 145px; position: sticky; left: 0; background: var(--bg2); z-index: 2; }
   thead th.weekend-col { background: color-mix(in srgb, var(--bg2) 100%, black 2%); }
   thead th.today-col { background: var(--today-bg) !important; }
@@ -115,17 +115,21 @@
   tbody tr:nth-child(7) td.weekend-col { background-color: color-mix(in srgb, var(--row6) 100%, var(--weekend-bg) 100%); }
   td.today-col { background-color: var(--today-bg) !important; }
   td.week-start, th.week-start { border-left: 1.5px solid var(--week-border); }
+  .day-head-btn { background: none; border: none; cursor: pointer; padding: 2px 4px 4px; border-radius: 6px; display: flex; flex-direction: column; align-items: center; gap: 1px; width: 100%; transition: background 0.12s; }
+  .day-head-btn:hover { background: rgba(0,0,0,0.05); }
+  @media (prefers-color-scheme: dark) { .day-head-btn:hover { background: rgba(255,255,255,0.07); } }
+  .day-num { font-size: 13px; font-weight: 500; color: var(--text); display: block; }
+  .day-name { font-size: 10px; color: var(--text2); display: block; }
+  .day-comment-dot { font-size: 10px; line-height: 1; display: block; margin-top: 1px; }
+  .weekend-col .day-num { color: var(--text2); }
+  .today-col .day-num { color: var(--accent); font-weight: 700; }
+  .today-col .day-name { color: var(--accent); opacity: 0.8; }
   .cell-btn { width: 32px; height: 32px; border-radius: 6px; border: 0.5px solid transparent; background: rgba(0,0,0,0.05); cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 13px; transition: transform 0.1s, background 0.15s; margin: auto; }
   @media (prefers-color-scheme: dark) { .cell-btn { background: rgba(255,255,255,0.05); } }
   .cell-btn:hover { transform: scale(1.15); border-color: var(--border2); }
   .cell-btn.yes   { background: var(--green-bg);  border-color: var(--green-border);  color: var(--green-text); }
   .cell-btn.no    { background: var(--red-bg);    border-color: var(--red-border);    color: var(--red-text); }
   .cell-btn.maybe { background: var(--amber-bg);  border-color: var(--amber-border);  color: var(--amber-text); }
-  .day-num  { font-size: 13px; font-weight: 500; color: var(--text); display: block; }
-  .day-name { font-size: 10px; color: var(--text2); display: block; }
-  .weekend-col .day-num { color: var(--text2); }
-  .today-col .day-num { color: var(--accent); font-weight: 700; }
-  .today-col .day-name { color: var(--accent); opacity: 0.8; }
   .summary-row td { padding-top: 8px; padding-bottom: 8px; border-top: 1.5px solid var(--border2); background: var(--bg2) !important; }
   .summary-row td.name-cell { font-size: 11px; color: var(--text2); font-weight: 500; }
   .bar-wrap { height: 5px; border-radius: 3px; background: var(--border2); margin-top: 4px; }
@@ -143,17 +147,47 @@
     .bar-count.bar-red    { color: #F7C1C1; }
   }
   .hint { font-size: 12px; color: var(--text2); margin-top: 1.5rem; display: flex; align-items: center; gap: 6px; }
+  .popup-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.3); z-index: 200; display: flex; align-items: center; justify-content: center; padding: 1rem; opacity: 0; transition: opacity 0.15s; pointer-events: none; }
+  .popup-overlay.show { opacity: 1; pointer-events: all; }
+  .popup { background: var(--bg); border-radius: var(--radius-lg); padding: 1.25rem; width: 100%; max-width: 340px; box-shadow: 0 8px 32px rgba(0,0,0,0.18); transform: translateY(8px); transition: transform 0.15s; }
+  .popup-overlay.show .popup { transform: translateY(0); }
+  .popup-title { font-size: 15px; font-weight: 600; color: var(--text); margin-bottom: 4px; }
+  .popup-sub { font-size: 12px; color: var(--text2); margin-bottom: 12px; }
+  .popup textarea { width: 100%; border: 0.5px solid var(--border2); border-radius: var(--radius); background: var(--bg2); color: var(--text); font-family: inherit; font-size: 14px; padding: 10px 12px; resize: none; outline: none; min-height: 80px; }
+  .popup textarea:focus { border-color: var(--accent); }
+  .popup-actions { display: flex; gap: 8px; margin-top: 12px; justify-content: flex-end; }
+  .btn { padding: 7px 16px; font-size: 13px; border-radius: var(--radius); border: 0.5px solid var(--border2); cursor: pointer; font-family: inherit; }
+  .btn-cancel { background: none; color: var(--text2); }
+  .btn-cancel:hover { background: var(--bg2); }
+  .btn-save { background: var(--accent); color: white; border-color: var(--accent); font-weight: 500; }
+  .btn-save:hover { opacity: 0.9; }
+  .btn-delete { background: none; color: var(--red-text); border-color: var(--red-border); }
+  .btn-delete:hover { background: var(--red-bg); }
   .loading-overlay { position: fixed; inset: 0; background: var(--bg); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; z-index: 100; transition: opacity 0.3s; }
   .loading-overlay.hidden { opacity: 0; pointer-events: none; }
   .spinner { width: 32px; height: 32px; border: 2px solid var(--border2); border-top-color: var(--accent); border-radius: 50%; animation: spin 0.7s linear infinite; }
   @keyframes spin { to { transform: rotate(360deg); } }
   .loading-text { font-size: 14px; color: var(--text2); }
+  #confetti-canvas { position: fixed; inset: 0; pointer-events: none; z-index: 300; }
 </style>
 </head>
 <body>
+<canvas id="confetti-canvas"></canvas>
 <div class="loading-overlay" id="loading">
   <div class="spinner"></div>
   <div class="loading-text">Łączenie z bazą danych…</div>
+</div>
+<div class="popup-overlay" id="popup-overlay">
+  <div class="popup">
+    <div class="popup-title" id="popup-title"></div>
+    <div class="popup-sub">Notatka do tego dnia (widoczna dla wszystkich)</div>
+    <textarea id="popup-textarea" placeholder="np. próba u Tomka, przynieś wzmacniacz…" rows="3"></textarea>
+    <div class="popup-actions">
+      <button class="btn btn-delete" id="btn-delete" onclick="window.deleteComment()" style="display:none">Usuń</button>
+      <button class="btn btn-cancel" onclick="window.closePopup()">Anuluj</button>
+      <button class="btn btn-save" onclick="window.saveComment()">Zapisz</button>
+    </div>
+  </div>
 </div>
 <div class="page">
   <div class="top-bar">
@@ -179,13 +213,9 @@
     </div>
   </div>
   <div class="nav-bar">
-    <button class="nav-arrow" id="btn-prev" onclick="window.shiftWindow(-1)" title="Poprzednie miesiące">
-      <i class="ti ti-chevron-left"></i>
-    </button>
+    <button class="nav-arrow" id="btn-prev" onclick="window.shiftWindow(-1)"><i class="ti ti-chevron-left"></i></button>
     <div class="month-tabs" id="month-tabs"></div>
-    <button class="nav-arrow" id="btn-next" onclick="window.shiftWindow(1)" title="Następne miesiące">
-      <i class="ti ti-chevron-right"></i>
-    </button>
+    <button class="nav-arrow" id="btn-next" onclick="window.shiftWindow(1)"><i class="ti ti-chevron-right"></i></button>
   </div>
   <div class="table-wrap">
     <table>
@@ -193,11 +223,11 @@
       <tbody id="grid-body"></tbody>
     </table>
   </div>
-  <p class="hint"><i class="ti ti-users"></i> Zmiany są widoczne dla wszystkich w czasie rzeczywistym.</p>
+  <p class="hint"><i class="ti ti-users"></i> Zmiany są widoczne dla wszystkich w czasie rzeczywistym. Kliknij datę żeby dodać notatke.</p>
 </div>
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
-import { getDatabase, ref, onValue, set } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-database.js";
+import { getDatabase, ref, onValue, set, remove } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-database.js";
 const firebaseConfig = {
   apiKey: "AIzaSyC8hA0a2hL0jHZ19aPuiWyNxL1Zp1Sh5cs",
   authDomain: "proby-broken-radio.firebaseapp.com",
@@ -220,6 +250,7 @@ const MEMBERS = [
 ];
 const DAY_PL = ["nd","pn","wt","śr","cz","pt","sb"];
 const MONTH_NAMES = ["Styczeń","Luty","Marzec","Kwiecień","Maj","Czerwiec","Lipiec","Sierpień","Wrzesień","Październik","Listopad","Grudzień"];
+const MONTH_NAMES_GEN = ["stycznia","lutego","marca","kwietnia","maja","czerwca","lipca","sierpnia","września","października","listopada","grudnia"];
 const STATES = [null, "yes", "no", "maybe"];
 const ICONS  = { yes:"✓", no:"✕", maybe:"?" };
 const WINDOW_SIZE = 4;
@@ -237,122 +268,158 @@ let currentIdx = 0;
 MONTHS.forEach((mo, i) => { if (mo.year === todayY && mo.month === todayM) currentIdx = i; });
 let windowStart = Math.max(0, currentIdx - 1);
 let availability = {};
+let comments = {};
+const confettiFiredDates = new Set();
+const canvas = document.getElementById("confetti-canvas");
+const ctx = canvas.getContext("2d");
+let particles = [], animFrame = null;
+function resizeCanvas() { canvas.width = window.innerWidth; canvas.height = window.innerHeight; }
+window.addEventListener("resize", resizeCanvas);
+resizeCanvas();
+function launchConfetti() {
+  particles = [];
+  const colors = ["#639922","#1D9E75","#3B82F6","#A855F7","#F59E0B","#EC4899","#EF4444","#22C55E"];
+  for (let i = 0; i < 160; i++) {
+    particles.push({ x: Math.random()*canvas.width, y: -20, r: Math.random()*7+3, color: colors[Math.floor(Math.random()*colors.length)], vx: (Math.random()-0.5)*4, vy: Math.random()*3+2, angle: Math.random()*360, spin: (Math.random()-0.5)*6, shape: Math.random()>0.5?"rect":"circle", alpha: 1 });
+  }
+  if (animFrame) cancelAnimationFrame(animFrame);
+  drawConfetti();
+}
+function drawConfetti() {
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  let alive = false;
+  particles.forEach(p => {
+    p.x += p.vx; p.y += p.vy; p.angle += p.spin;
+    if (p.y > canvas.height*0.7) p.alpha -= 0.025;
+    if (p.alpha <= 0) return;
+    alive = true;
+    ctx.save(); ctx.globalAlpha = Math.max(0, p.alpha); ctx.fillStyle = p.color;
+    ctx.translate(p.x, p.y); ctx.rotate(p.angle*Math.PI/180);
+    if (p.shape === "rect") { ctx.fillRect(-p.r, -p.r/2, p.r*2, p.r); }
+    else { ctx.beginPath(); ctx.arc(0,0,p.r/2,0,Math.PI*2); ctx.fill(); }
+    ctx.restore();
+  });
+  if (alive) animFrame = requestAnimationFrame(drawConfetti);
+  else { ctx.clearRect(0,0,canvas.width,canvas.height); animFrame = null; }
+}
+function checkConfetti(dateStr) {
+  if (confettiFiredDates.has(dateStr)) return;
+  let yes = 0;
+  MEMBERS.forEach((_,mi) => { if(availability[dateStr+"_"+mi]==="yes") yes++; });
+  if (yes === TOTAL) { confettiFiredDates.add(dateStr); launchConfetti(); }
+}
+let popupDate = null;
+window.openComment = function(dateStr, label) {
+  popupDate = dateStr;
+  document.getElementById("popup-title").textContent = "📝 " + label;
+  const existing = comments[dateStr] || "";
+  document.getElementById("popup-textarea").value = existing;
+  document.getElementById("btn-delete").style.display = existing ? "block" : "none";
+  document.getElementById("popup-overlay").classList.add("show");
+  setTimeout(() => document.getElementById("popup-textarea").focus(), 150);
+};
+window.closePopup = function() { document.getElementById("popup-overlay").classList.remove("show"); popupDate = null; };
+window.saveComment = function() {
+  if (!popupDate) return;
+  const val = document.getElementById("popup-textarea").value.trim();
+  if (val) { set(ref(db, "comments/"+popupDate), val); } else { remove(ref(db, "comments/"+popupDate)); }
+  window.closePopup();
+};
+window.deleteComment = function() { if (!popupDate) return; remove(ref(db, "comments/"+popupDate)); window.closePopup(); };
+document.getElementById("popup-overlay").addEventListener("click", function(e) { if (e.target === this) window.closePopup(); });
 function getDays(year, month) {
   const days = [], d = new Date(year, month, 1);
-  while (d.getMonth() === month) { days.push(new Date(d)); d.setDate(d.getDate()+1); }
+  while (d.getMonth()===month) { days.push(new Date(d)); d.setDate(d.getDate()+1); }
   return days;
 }
-function dk(d) {
-  return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
-}
-function barClass(yes) {
-  if (yes === 0) return "bar-red";
-  if (yes >= 6)  return "bar-green";
-  return "bar-orange";
+function dk(d) { return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0"); }
+function barClass(yes) { if(yes===0) return "bar-red"; if(yes>=6) return "bar-green"; return "bar-orange"; }
+function colCls(d, todayStr) {
+  const dow = d.getDay(); let cls = "day-cell";
+  if(dow===0||dow===6) cls += " weekend-col";
+  if(dk(d)===todayStr) cls += " today-col";
+  if(dow===1&&d.getDate()!==1) cls += " week-start";
+  return cls;
 }
 function buildNav() {
   const tabs = document.getElementById("month-tabs");
-  const visibleEnd = Math.min(windowStart + WINDOW_SIZE, MONTHS.length);
-  tabs.innerHTML = MONTHS.slice(windowStart, visibleEnd).map((mo, vi) => {
-    const i = windowStart + vi;
-    const isPast = mo.year < todayY || (mo.year === todayY && mo.month < todayM);
-    const isCurrent = mo.year === todayY && mo.month === todayM;
-    const isActive = i === currentIdx;
+  const end = Math.min(windowStart+WINDOW_SIZE, MONTHS.length);
+  tabs.innerHTML = MONTHS.slice(windowStart, end).map((mo,vi) => {
+    const i = windowStart+vi;
+    const isPast = mo.year<todayY||(mo.year===todayY&&mo.month<todayM);
+    const isCurrent = mo.year===todayY&&mo.month===todayM;
+    const isActive = i===currentIdx;
     let cls = "tab";
-    if (isPast) cls += " past";
-    if (isCurrent) cls += " current-month";
-    if (isActive) cls += " active";
+    if(isPast) cls+=" past"; if(isCurrent) cls+=" current-month"; if(isActive) cls+=" active";
     return `<button class="${cls}" onclick="window.switchMonth(${i})"><span class="tab-year">${mo.year}</span><span class="tab-month">${MONTH_NAMES[mo.month]}</span></button>`;
   }).join("");
-  document.getElementById("btn-prev").disabled = windowStart === 0;
-  document.getElementById("btn-next").disabled = windowStart + WINDOW_SIZE >= MONTHS.length;
-}
-function colCls(d, todayStr) {
-  const dow = d.getDay();
-  const isWeekend = dow === 0 || dow === 6;
-  const isToday = dk(d) === todayStr;
-  const isWeekStart = dow === 1 && d.getDate() !== 1;
-  let cls = "day-cell";
-  if (isWeekend) cls += " weekend-col";
-  if (isToday)   cls += " today-col";
-  if (isWeekStart) cls += " week-start";
-  return cls;
+  document.getElementById("btn-prev").disabled = windowStart===0;
+  document.getElementById("btn-next").disabled = windowStart+WINDOW_SIZE>=MONTHS.length;
 }
 function render() {
   buildNav();
-  const { year, month } = MONTHS[currentIdx];
-  const days = getDays(year, month);
+  const {year,month} = MONTHS[currentIdx];
+  const days = getDays(year,month);
   const todayStr = dk(new Date());
   let hh = "<tr><th class='name-col'>Członek</th>";
   days.forEach(d => {
-    const dow = d.getDay();
-    const isWeekend = dow === 0 || dow === 6;
-    const isToday = dk(d) === todayStr;
-    const isWeekStart = dow === 1 && d.getDate() !== 1;
-    let cls = "";
-    if (isWeekend) cls += " weekend-col";
-    if (isToday)   cls += " today-col";
-    if (isWeekStart) cls += " week-start";
-    hh += `<th class="${cls.trim()}"><span class="day-num">${d.getDate()}</span><span class="day-name">${DAY_PL[dow]}</span></th>`;
+    const ds = dk(d), dow = d.getDay();
+    const isWeekend = dow===0||dow===6, isToday = ds===todayStr, isWeekStart = dow===1&&d.getDate()!==1;
+    let cls = ""; if(isWeekend) cls+=" weekend-col"; if(isToday) cls+=" today-col"; if(isWeekStart) cls+=" week-start";
+    const hasComment = !!comments[ds];
+    const label = `${d.getDate()} ${MONTH_NAMES_GEN[month]} ${year}`;
+    hh += `<th class="${cls.trim()}"><button class="day-head-btn" onclick="window.openComment('${ds}','${label}')" title="${hasComment ? comments[ds].replace(/"/g,"&quot;") : 'Dodaj notatkę'}"><span class="day-num">${d.getDate()}</span><span class="day-name">${DAY_PL[dow]}</span><span class="day-comment-dot">${hasComment?"💬":""}</span></button></th>`;
   });
   hh += "</tr>";
   document.getElementById("grid-head").innerHTML = hh;
   let bh = "";
-  MEMBERS.forEach((m, mi) => {
+  MEMBERS.forEach((m,mi) => {
     bh += `<tr><td class="name-cell"><span class="name-first">${m.first}</span> <span class="name-last">${m.last}</span><span class="name-initials">${m.initials}</span></td>`;
     days.forEach(d => {
       const ds = dk(d), key = ds+"_"+mi, state = availability[key]||null;
-      bh += `<td class="${colCls(d, todayStr)}"><button class="cell-btn ${state||""}" onclick="window.cycleState('${ds}',${mi})">${state?ICONS[state]:""}</button></td>`;
+      bh += `<td class="${colCls(d,todayStr)}"><button class="cell-btn ${state||""}" onclick="window.cycleState('${ds}',${mi})">${state?ICONS[state]:""}</button></td>`;
     });
     bh += "</tr>";
   });
   bh += "<tr class='summary-row'><td class='name-cell'>Dostępnych</td>";
   days.forEach(d => {
-    const ds = dk(d);
-    let yes = 0;
+    const ds = dk(d); let yes = 0;
     MEMBERS.forEach((_,mi) => { if(availability[ds+"_"+mi]==="yes") yes++; });
-    const pct = Math.round((yes/TOTAL)*100);
-    const bc = barClass(yes);
-    bh += `<td class="${colCls(d, todayStr)}"><span class="bar-count ${bc}">${yes}/${TOTAL}</span><div class="bar-wrap"><div class="bar-fill ${bc}" style="width:${pct}%"></div></div></td>`;
+    const pct = Math.round((yes/TOTAL)*100), bc = barClass(yes);
+    bh += `<td class="${colCls(d,todayStr)}"><span class="bar-count ${bc}">${yes}/${TOTAL}</span><div class="bar-wrap"><div class="bar-fill ${bc}" style="width:${pct}%"></div></div></td>`;
   });
   bh += "</tr>";
   document.getElementById("grid-body").innerHTML = bh;
 }
 window.switchMonth = function(idx) {
   currentIdx = idx;
-  if (currentIdx < windowStart) windowStart = currentIdx;
-  if (currentIdx >= windowStart + WINDOW_SIZE) windowStart = currentIdx - WINDOW_SIZE + 1;
-  render();
-  window.scrollTo({ top: 0, behavior: "smooth" });
+  if(currentIdx<windowStart) windowStart=currentIdx;
+  if(currentIdx>=windowStart+WINDOW_SIZE) windowStart=currentIdx-WINDOW_SIZE+1;
+  render(); window.scrollTo({top:0,behavior:"smooth"});
 };
-window.shiftWindow = function(dir) {
-  windowStart = Math.max(0, Math.min(windowStart + dir, MONTHS.length - WINDOW_SIZE));
-  render();
-};
+window.shiftWindow = function(dir) { windowStart=Math.max(0,Math.min(windowStart+dir,MONTHS.length-WINDOW_SIZE)); render(); };
 window.cycleState = function(dateStr, mi) {
-  const key = dateStr+"_"+mi;
-  const cur = availability[key]||null;
-  const next = STATES[(STATES.indexOf(cur)+1) % STATES.length];
-  set(ref(db, "availability/"+key), next === null ? null : next);
+  const key = dateStr+"_"+mi, cur = availability[key]||null;
+  const next = STATES[(STATES.indexOf(cur)+1)%STATES.length];
+  set(ref(db,"availability/"+key), next===null?null:next);
 };
 const connDot = document.getElementById("conn-dot");
 const connLabel = document.getElementById("conn-label");
 const loading = document.getElementById("loading");
 let loaded = false;
-onValue(ref(db, "availability"), (snapshot) => {
-  availability = snapshot.val() || {};
+onValue(ref(db,"availability"), (snapshot) => {
+  const prev = {...availability};
+  availability = snapshot.val()||{};
+  const allDates = new Set([...Object.keys(prev),...Object.keys(availability)].map(k=>k.split("_")[0]));
+  allDates.forEach(ds => checkConfetti(ds));
   render();
-  if (!loaded) {
-    loaded = true;
-    loading.classList.add("hidden");
-    setTimeout(() => loading.remove(), 400);
-    connDot.classList.add("live");
-    connLabel.textContent = "Na żywo";
+  if(!loaded) {
+    loaded=true; loading.classList.add("hidden");
+    setTimeout(()=>loading.remove(),400);
+    connDot.classList.add("live"); connLabel.textContent="Na żywo";
   }
-}, (error) => {
-  connLabel.textContent = "Błąd połączenia";
-  console.error(error);
-});
+}, (error) => { connLabel.textContent="Błąd połączenia"; console.error(error); });
+onValue(ref(db,"comments"), (snapshot) => { comments=snapshot.val()||{}; if(loaded) render(); });
 </script>
 </body>
 </html>
