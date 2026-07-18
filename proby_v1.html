@@ -38,6 +38,10 @@
     --row2: rgba(59,130,246,0.05); --row3: rgba(168,85,247,0.05);
     --row4: rgba(234,88,12,0.05); --row5: rgba(236,72,153,0.05);
     --row6: rgba(234,179,8,0.05);
+    --row0-active: rgba(99,153,34,0.18); --row1-active: rgba(29,158,117,0.18);
+    --row2-active: rgba(59,130,246,0.18); --row3-active: rgba(168,85,247,0.18);
+    --row4-active: rgba(234,88,12,0.18); --row5-active: rgba(236,72,153,0.18);
+    --row6-active: rgba(234,179,8,0.18);
   }
   @media (prefers-color-scheme: dark) {
     :root {
@@ -45,16 +49,34 @@
       --row2: rgba(59,130,246,0.08); --row3: rgba(168,85,247,0.08);
       --row4: rgba(234,88,12,0.08); --row5: rgba(236,72,153,0.08);
       --row6: rgba(234,179,8,0.08);
+      --row0-active: rgba(99,153,34,0.28); --row1-active: rgba(29,158,117,0.28);
+      --row2-active: rgba(59,130,246,0.28); --row3-active: rgba(168,85,247,0.28);
+      --row4-active: rgba(234,88,12,0.28); --row5-active: rgba(236,72,153,0.28);
+      --row6-active: rgba(234,179,8,0.28);
     }
   }
   body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; background: var(--bg); color: var(--text); min-height: 100vh; }
   .page { max-width: 100%; padding: 2rem 1.5rem 4rem; }
+  .picker-overlay { position: fixed; inset: 0; background: var(--bg); z-index: 400; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 2rem; }
+  .picker-overlay.hidden { display: none; }
+  .picker-icon { width: 56px; height: 56px; border-radius: 14px; background: var(--accent); display: flex; align-items: center; justify-content: center; color: white; font-size: 28px; margin-bottom: 1.25rem; }
+  .picker-title { font-size: 22px; font-weight: 700; color: var(--text); margin-bottom: 6px; }
+  .picker-sub { font-size: 14px; color: var(--text2); margin-bottom: 2rem; text-align: center; }
+  .picker-grid { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; max-width: 420px; }
+  .picker-btn { padding: 12px 22px; border-radius: var(--radius); border: 0.5px solid var(--border2); background: var(--bg2); color: var(--text); font-size: 15px; font-weight: 500; cursor: pointer; font-family: inherit; transition: background 0.12s, transform 0.1s, border-color 0.12s; }
+  .picker-btn:hover { background: var(--bg3); border-color: var(--accent); transform: scale(1.04); }
+  .user-badge { display: flex; align-items: center; gap: 10px; padding: 8px 14px; border-radius: 999px; background: var(--bg2); border: 0.5px solid var(--border2); font-size: 13px; color: var(--text); }
+  .user-badge-dot { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
+  .user-badge-name { font-weight: 500; }
+  .user-badge-change { font-size: 12px; color: var(--accent); cursor: pointer; margin-left: 4px; text-decoration: underline; text-underline-offset: 2px; }
+  .user-badge-change:hover { opacity: 0.75; }
   .top-bar { display: flex; align-items: flex-start; justify-content: space-between; flex-wrap: wrap; gap: 16px; margin-bottom: 2rem; }
   .brand { display: flex; align-items: center; gap: 12px; }
   .brand-icon { width: 44px; height: 44px; border-radius: 10px; background: var(--accent); display: flex; align-items: center; justify-content: center; color: white; font-size: 22px; flex-shrink: 0; }
   .brand-name { font-size: 12px; color: var(--accent); font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; margin-bottom: 1px; }
   .brand-title { font-size: 20px; font-weight: 600; color: var(--text); }
   .brand-sub { font-size: 13px; color: var(--text2); margin-top: 2px; }
+  .top-right { display: flex; flex-direction: column; align-items: flex-end; gap: 10px; }
   .legend { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }
   .leg { display: flex; align-items: center; gap: 5px; font-size: 12px; color: var(--text2); }
   .leg-dot { width: 13px; height: 13px; border-radius: 3px; flex-shrink: 0; }
@@ -105,6 +127,17 @@
   tbody tr:nth-child(5) td.name-cell, tbody tr:nth-child(5) td.day-cell { background-color: var(--row4); }
   tbody tr:nth-child(6) td.name-cell, tbody tr:nth-child(6) td.day-cell { background-color: var(--row5); }
   tbody tr:nth-child(7) td.name-cell, tbody tr:nth-child(7) td.day-cell { background-color: var(--row6); }
+  tbody tr.my-row:nth-child(1) td.name-cell, tbody tr.my-row:nth-child(1) td.day-cell { background-color: var(--row0-active) !important; }
+  tbody tr.my-row:nth-child(2) td.name-cell, tbody tr.my-row:nth-child(2) td.day-cell { background-color: var(--row1-active) !important; }
+  tbody tr.my-row:nth-child(3) td.name-cell, tbody tr.my-row:nth-child(3) td.day-cell { background-color: var(--row2-active) !important; }
+  tbody tr.my-row:nth-child(4) td.name-cell, tbody tr.my-row:nth-child(4) td.day-cell { background-color: var(--row3-active) !important; }
+  tbody tr.my-row:nth-child(5) td.name-cell, tbody tr.my-row:nth-child(5) td.day-cell { background-color: var(--row4-active) !important; }
+  tbody tr.my-row:nth-child(6) td.name-cell, tbody tr.my-row:nth-child(6) td.day-cell { background-color: var(--row5-active) !important; }
+  tbody tr.my-row:nth-child(7) td.name-cell, tbody tr.my-row:nth-child(7) td.day-cell { background-color: var(--row6-active) !important; }
+  tbody tr.my-row td.name-cell .name-first { color: var(--accent); }
+  tbody tr.my-row td.name-cell .name-last  { color: var(--accent); opacity: 0.75; }
+  tbody tr.my-row td.name-cell .name-initials { color: var(--accent); }
+  tbody tr.locked-row td.day-cell .cell-btn { cursor: not-allowed; }
   td.weekend-col { background-color: var(--weekend-bg); }
   tbody tr:nth-child(1) td.weekend-col { background-color: color-mix(in srgb, var(--row0) 100%, var(--weekend-bg) 100%); }
   tbody tr:nth-child(2) td.weekend-col { background-color: color-mix(in srgb, var(--row1) 100%, var(--weekend-bg) 100%); }
@@ -130,6 +163,7 @@
   .cell-btn.yes   { background: var(--green-bg);  border-color: var(--green-border);  color: var(--green-text); }
   .cell-btn.no    { background: var(--red-bg);    border-color: var(--red-border);    color: var(--red-text); }
   .cell-btn.maybe { background: var(--amber-bg);  border-color: var(--amber-border);  color: var(--amber-text); }
+  .locked-row .cell-btn:hover { transform: none; }
   .summary-row td { padding-top: 8px; padding-bottom: 8px; border-top: 1.5px solid var(--border2); background: var(--bg2) !important; }
   .summary-row td.name-cell { font-size: 11px; color: var(--text2); font-weight: 500; }
   .bar-wrap { height: 5px; border-radius: 3px; background: var(--border2); margin-top: 4px; }
@@ -177,6 +211,12 @@
   <div class="spinner"></div>
   <div class="loading-text">Łączenie z bazą danych…</div>
 </div>
+<div class="picker-overlay hidden" id="picker">
+  <div class="picker-icon"><i class="ti ti-music"></i></div>
+  <div class="picker-title">Cześć! Kim jesteś?</div>
+  <div class="picker-sub">Wybierz swoje imię — będziesz edytować tylko swoją linijkę.</div>
+  <div class="picker-grid" id="picker-grid"></div>
+</div>
 <div class="popup-overlay" id="popup-overlay">
   <div class="popup">
     <div class="popup-title" id="popup-title"></div>
@@ -199,16 +239,19 @@
         <div class="brand-sub">Kliknij komórkę: brak → ✓ mogę → ✕ nie mogę → ? może</div>
       </div>
     </div>
-    <div style="display:flex;flex-direction:column;align-items:flex-end;gap:10px;">
+    <div class="top-right">
       <div class="legend">
         <div class="leg"><div class="leg-dot dot-yes"></div> Mogę</div>
         <div class="leg"><div class="leg-dot dot-no"></div> Nie mogę</div>
         <div class="leg"><div class="leg-dot dot-maybe"></div> Może</div>
         <div class="leg"><div class="leg-dot dot-empty"></div> Brak</div>
       </div>
-      <div style="display:flex;align-items:center;gap:6px;">
-        <div class="conn-dot" id="conn-dot"></div>
-        <span class="conn-label" id="conn-label">Łączenie…</span>
+      <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:flex-end;">
+        <div id="user-badge-wrap"></div>
+        <div style="display:flex;align-items:center;gap:6px;">
+          <div class="conn-dot" id="conn-dot"></div>
+          <span class="conn-label" id="conn-label">Łączenie…</span>
+        </div>
       </div>
     </div>
   </div>
@@ -223,7 +266,7 @@
       <tbody id="grid-body"></tbody>
     </table>
   </div>
-  <p class="hint"><i class="ti ti-users"></i> Zmiany są widoczne dla wszystkich w czasie rzeczywistym. Kliknij datę żeby dodać notatke.</p>
+  <p class="hint"><i class="ti ti-users"></i> Zmiany są widoczne dla wszystkich w czasie rzeczywistym. Kliknij datę żeby dodać notatkę.</p>
 </div>
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
@@ -248,178 +291,197 @@ const MEMBERS = [
   { first: "Jakub",     last: "Stopa",      initials: "JS" },
   { first: "Remigiusz", last: "Stopa",      initials: "RS" },
 ];
+const ROW_COLORS = ["#639922","#1D9E75","#3B82F6","#A855F7","#EA580C","#EC4899","#EAB308"];
 const DAY_PL = ["nd","pn","wt","śr","cz","pt","sb"];
 const MONTH_NAMES = ["Styczeń","Luty","Marzec","Kwiecień","Maj","Czerwiec","Lipiec","Sierpień","Wrzesień","Październik","Listopad","Grudzień"];
 const MONTH_NAMES_GEN = ["stycznia","lutego","marca","kwietnia","maja","czerwca","lipca","sierpnia","września","października","listopada","grudnia"];
-const STATES = [null, "yes", "no", "maybe"];
-const ICONS  = { yes:"✓", no:"✕", maybe:"?" };
+const STATES = [null,"yes","no","maybe"];
+const ICONS = { yes:"✓", no:"✕", maybe:"?" };
 const WINDOW_SIZE = 4;
 const TOTAL = MEMBERS.length;
 const MONTHS = [];
-for (let y = 2026; y <= 2027; y++) {
-  for (let m = 0; m < 12; m++) {
-    if (y === 2026 && m < 5) continue;
-    MONTHS.push({ year: y, month: m });
+for (let y=2026; y<=2027; y++) {
+  for (let m=0; m<12; m++) {
+    if (y===2026&&m<5) continue;
+    MONTHS.push({year:y,month:m});
   }
 }
 const now = new Date();
-const todayY = now.getFullYear(), todayM = now.getMonth();
-let currentIdx = 0;
-MONTHS.forEach((mo, i) => { if (mo.year === todayY && mo.month === todayM) currentIdx = i; });
-let windowStart = Math.max(0, currentIdx - 1);
-let availability = {};
-let comments = {};
-const confettiFiredDates = new Set();
-const canvas = document.getElementById("confetti-canvas");
-const ctx = canvas.getContext("2d");
-let particles = [], animFrame = null;
-function resizeCanvas() { canvas.width = window.innerWidth; canvas.height = window.innerHeight; }
-window.addEventListener("resize", resizeCanvas);
-resizeCanvas();
-function launchConfetti() {
-  particles = [];
-  const colors = ["#639922","#1D9E75","#3B82F6","#A855F7","#F59E0B","#EC4899","#EF4444","#22C55E"];
-  for (let i = 0; i < 160; i++) {
-    particles.push({ x: Math.random()*canvas.width, y: -20, r: Math.random()*7+3, color: colors[Math.floor(Math.random()*colors.length)], vx: (Math.random()-0.5)*4, vy: Math.random()*3+2, angle: Math.random()*360, spin: (Math.random()-0.5)*6, shape: Math.random()>0.5?"rect":"circle", alpha: 1 });
-  }
-  if (animFrame) cancelAnimationFrame(animFrame);
+const todayY=now.getFullYear(), todayM=now.getMonth();
+let currentIdx=0;
+MONTHS.forEach((mo,i) => { if(mo.year===todayY&&mo.month===todayM) currentIdx=i; });
+let windowStart=Math.max(0,currentIdx-1);
+let availability={}, comments={}, currentUser=null;
+const confettiFiredDates=new Set();
+const canvas=document.getElementById("confetti-canvas");
+const ctx=canvas.getContext("2d");
+let particles=[], animFrame=null;
+function resizeCanvas(){canvas.width=window.innerWidth;canvas.height=window.innerHeight;}
+window.addEventListener("resize",resizeCanvas); resizeCanvas();
+function launchConfetti(){
+  particles=[];
+  const colors=["#639922","#1D9E75","#3B82F6","#A855F7","#F59E0B","#EC4899","#EF4444","#22C55E"];
+  for(let i=0;i<160;i++) particles.push({x:Math.random()*canvas.width,y:-20,r:Math.random()*7+3,color:colors[Math.floor(Math.random()*colors.length)],vx:(Math.random()-0.5)*4,vy:Math.random()*3+2,angle:Math.random()*360,spin:(Math.random()-0.5)*6,shape:Math.random()>0.5?"rect":"circle",alpha:1});
+  if(animFrame) cancelAnimationFrame(animFrame);
   drawConfetti();
 }
-function drawConfetti() {
-  ctx.clearRect(0, 0, canvas.width, canvas.height);
-  let alive = false;
-  particles.forEach(p => {
-    p.x += p.vx; p.y += p.vy; p.angle += p.spin;
-    if (p.y > canvas.height*0.7) p.alpha -= 0.025;
-    if (p.alpha <= 0) return;
-    alive = true;
-    ctx.save(); ctx.globalAlpha = Math.max(0, p.alpha); ctx.fillStyle = p.color;
-    ctx.translate(p.x, p.y); ctx.rotate(p.angle*Math.PI/180);
-    if (p.shape === "rect") { ctx.fillRect(-p.r, -p.r/2, p.r*2, p.r); }
-    else { ctx.beginPath(); ctx.arc(0,0,p.r/2,0,Math.PI*2); ctx.fill(); }
+function drawConfetti(){
+  ctx.clearRect(0,0,canvas.width,canvas.height);
+  let alive=false;
+  particles.forEach(p=>{
+    p.x+=p.vx;p.y+=p.vy;p.angle+=p.spin;
+    if(p.y>canvas.height*0.7) p.alpha-=0.025;
+    if(p.alpha<=0) return;
+    alive=true;
+    ctx.save();ctx.globalAlpha=Math.max(0,p.alpha);ctx.fillStyle=p.color;
+    ctx.translate(p.x,p.y);ctx.rotate(p.angle*Math.PI/180);
+    if(p.shape==="rect"){ctx.fillRect(-p.r,-p.r/2,p.r*2,p.r);}
+    else{ctx.beginPath();ctx.arc(0,0,p.r/2,0,Math.PI*2);ctx.fill();}
     ctx.restore();
   });
-  if (alive) animFrame = requestAnimationFrame(drawConfetti);
-  else { ctx.clearRect(0,0,canvas.width,canvas.height); animFrame = null; }
+  if(alive) animFrame=requestAnimationFrame(drawConfetti);
+  else{ctx.clearRect(0,0,canvas.width,canvas.height);animFrame=null;}
 }
-function checkConfetti(dateStr) {
-  if (confettiFiredDates.has(dateStr)) return;
-  let yes = 0;
-  MEMBERS.forEach((_,mi) => { if(availability[dateStr+"_"+mi]==="yes") yes++; });
-  if (yes === TOTAL) { confettiFiredDates.add(dateStr); launchConfetti(); }
+function checkConfetti(dateStr){
+  if(confettiFiredDates.has(dateStr)) return;
+  let yes=0;
+  MEMBERS.forEach((_,mi)=>{if(availability[dateStr+"_"+mi]==="yes") yes++;});
+  if(yes===TOTAL){confettiFiredDates.add(dateStr);launchConfetti();}
 }
-let popupDate = null;
-window.openComment = function(dateStr, label) {
-  popupDate = dateStr;
-  document.getElementById("popup-title").textContent = "📝 " + label;
-  const existing = comments[dateStr] || "";
-  document.getElementById("popup-textarea").value = existing;
-  document.getElementById("btn-delete").style.display = existing ? "block" : "none";
-  document.getElementById("popup-overlay").classList.add("show");
-  setTimeout(() => document.getElementById("popup-textarea").focus(), 150);
+function buildPicker(){
+  document.getElementById("picker-grid").innerHTML=MEMBERS.map((m,i)=>
+    `<button class="picker-btn" onclick="window.selectUser(${i})" style="border-left:3px solid ${ROW_COLORS[i]}">${m.first} ${m.last}</button>`
+  ).join("");
+}
+window.selectUser=function(idx){
+  currentUser=idx;
+  try{localStorage.setItem("proby_user",idx);}catch(e){}
+  document.getElementById("picker").classList.add("hidden");
+  renderBadge(); render();
 };
-window.closePopup = function() { document.getElementById("popup-overlay").classList.remove("show"); popupDate = null; };
-window.saveComment = function() {
-  if (!popupDate) return;
-  const val = document.getElementById("popup-textarea").value.trim();
-  if (val) { set(ref(db, "comments/"+popupDate), val); } else { remove(ref(db, "comments/"+popupDate)); }
+window.changePerson=function(){
+  currentUser=null;
+  try{localStorage.removeItem("proby_user");}catch(e){}
+  document.getElementById("user-badge-wrap").innerHTML="";
+  document.getElementById("picker").classList.remove("hidden");
+};
+function renderBadge(){
+  if(currentUser===null) return;
+  const m=MEMBERS[currentUser], color=ROW_COLORS[currentUser];
+  document.getElementById("user-badge-wrap").innerHTML=`<div class="user-badge"><div class="user-badge-dot" style="background:${color}"></div><span class="user-badge-name">Cześć, ${m.first} 👋</span><span class="user-badge-change" onclick="window.changePerson()">Zmień</span></div>`;
+}
+let popupDate=null;
+window.openComment=function(dateStr,label){
+  popupDate=dateStr;
+  document.getElementById("popup-title").textContent="📝 "+label;
+  const existing=comments[dateStr]||"";
+  document.getElementById("popup-textarea").value=existing;
+  document.getElementById("btn-delete").style.display=existing?"block":"none";
+  document.getElementById("popup-overlay").classList.add("show");
+  setTimeout(()=>document.getElementById("popup-textarea").focus(),150);
+};
+window.closePopup=function(){document.getElementById("popup-overlay").classList.remove("show");popupDate=null;};
+window.saveComment=function(){
+  if(!popupDate) return;
+  const val=document.getElementById("popup-textarea").value.trim();
+  if(val){set(ref(db,"comments/"+popupDate),val);}else{remove(ref(db,"comments/"+popupDate));}
   window.closePopup();
 };
-window.deleteComment = function() { if (!popupDate) return; remove(ref(db, "comments/"+popupDate)); window.closePopup(); };
-document.getElementById("popup-overlay").addEventListener("click", function(e) { if (e.target === this) window.closePopup(); });
-function getDays(year, month) {
-  const days = [], d = new Date(year, month, 1);
-  while (d.getMonth()===month) { days.push(new Date(d)); d.setDate(d.getDate()+1); }
-  return days;
-}
-function dk(d) { return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0"); }
-function barClass(yes) { if(yes===0) return "bar-red"; if(yes>=6) return "bar-green"; return "bar-orange"; }
-function colCls(d, todayStr) {
-  const dow = d.getDay(); let cls = "day-cell";
-  if(dow===0||dow===6) cls += " weekend-col";
-  if(dk(d)===todayStr) cls += " today-col";
-  if(dow===1&&d.getDate()!==1) cls += " week-start";
-  return cls;
-}
-function buildNav() {
-  const tabs = document.getElementById("month-tabs");
-  const end = Math.min(windowStart+WINDOW_SIZE, MONTHS.length);
-  tabs.innerHTML = MONTHS.slice(windowStart, end).map((mo,vi) => {
-    const i = windowStart+vi;
-    const isPast = mo.year<todayY||(mo.year===todayY&&mo.month<todayM);
-    const isCurrent = mo.year===todayY&&mo.month===todayM;
-    const isActive = i===currentIdx;
-    let cls = "tab";
-    if(isPast) cls+=" past"; if(isCurrent) cls+=" current-month"; if(isActive) cls+=" active";
-    return `<button class="${cls}" onclick="window.switchMonth(${i})"><span class="tab-year">${mo.year}</span><span class="tab-month">${MONTH_NAMES[mo.month]}</span></button>`;
+window.deleteComment=function(){if(!popupDate) return;remove(ref(db,"comments/"+popupDate));window.closePopup();};
+document.getElementById("popup-overlay").addEventListener("click",function(e){if(e.target===this)window.closePopup();});
+function getDays(year,month){const days=[],d=new Date(year,month,1);while(d.getMonth()===month){days.push(new Date(d));d.setDate(d.getDate()+1);}return days;}
+function dk(d){return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");}
+function barClass(yes){if(yes===0)return"bar-red";if(yes>=6)return"bar-green";return"bar-orange";}
+function colCls(d,todayStr){const dow=d.getDay();let cls="day-cell";if(dow===0||dow===6)cls+=" weekend-col";if(dk(d)===todayStr)cls+=" today-col";if(dow===1&&d.getDate()!==1)cls+=" week-start";return cls;}
+function buildNav(){
+  const tabs=document.getElementById("month-tabs");
+  const end=Math.min(windowStart+WINDOW_SIZE,MONTHS.length);
+  tabs.innerHTML=MONTHS.slice(windowStart,end).map((mo,vi)=>{
+    const i=windowStart+vi;
+    const isPast=mo.year<todayY||(mo.year===todayY&&mo.month<todayM);
+    const isCurrent=mo.year===todayY&&mo.month===todayM;
+    const isActive=i===currentIdx;
+    let cls="tab";
+    if(isPast)cls+=" past";if(isCurrent)cls+=" current-month";if(isActive)cls+=" active";
+    return`<button class="${cls}" onclick="window.switchMonth(${i})"><span class="tab-year">${mo.year}</span><span class="tab-month">${MONTH_NAMES[mo.month]}</span></button>`;
   }).join("");
-  document.getElementById("btn-prev").disabled = windowStart===0;
-  document.getElementById("btn-next").disabled = windowStart+WINDOW_SIZE>=MONTHS.length;
+  document.getElementById("btn-prev").disabled=windowStart===0;
+  document.getElementById("btn-next").disabled=windowStart+WINDOW_SIZE>=MONTHS.length;
 }
-function render() {
+function render(){
   buildNav();
-  const {year,month} = MONTHS[currentIdx];
-  const days = getDays(year,month);
-  const todayStr = dk(new Date());
-  let hh = "<tr><th class='name-col'>Członek</th>";
-  days.forEach(d => {
-    const ds = dk(d), dow = d.getDay();
-    const isWeekend = dow===0||dow===6, isToday = ds===todayStr, isWeekStart = dow===1&&d.getDate()!==1;
-    let cls = ""; if(isWeekend) cls+=" weekend-col"; if(isToday) cls+=" today-col"; if(isWeekStart) cls+=" week-start";
-    const hasComment = !!comments[ds];
-    const label = `${d.getDate()} ${MONTH_NAMES_GEN[month]} ${year}`;
-    hh += `<th class="${cls.trim()}"><button class="day-head-btn" onclick="window.openComment('${ds}','${label}')" title="${hasComment ? comments[ds].replace(/"/g,"&quot;") : 'Dodaj notatkę'}"><span class="day-num">${d.getDate()}</span><span class="day-name">${DAY_PL[dow]}</span><span class="day-comment-dot">${hasComment?"💬":""}</span></button></th>`;
+  const{year,month}=MONTHS[currentIdx];
+  const days=getDays(year,month);
+  const todayStr=dk(new Date());
+  let hh="<tr><th class='name-col'>Członek</th>";
+  days.forEach(d=>{
+    const ds=dk(d),dow=d.getDay();
+    const isWeekend=dow===0||dow===6,isToday=ds===todayStr,isWeekStart=dow===1&&d.getDate()!==1;
+    let cls="";if(isWeekend)cls+=" weekend-col";if(isToday)cls+=" today-col";if(isWeekStart)cls+=" week-start";
+    const hasComment=!!comments[ds];
+    const label=`${d.getDate()} ${MONTH_NAMES_GEN[month]} ${year}`;
+    hh+=`<th class="${cls.trim()}"><button class="day-head-btn" onclick="window.openComment('${ds}','${label}')" title="${hasComment?comments[ds].replace(/"/g,"&quot;"):"Dodaj notatkę"}"><span class="day-num">${d.getDate()}</span><span class="day-name">${DAY_PL[dow]}</span><span class="day-comment-dot">${hasComment?"💬":""}</span></button></th>`;
   });
-  hh += "</tr>";
-  document.getElementById("grid-head").innerHTML = hh;
-  let bh = "";
-  MEMBERS.forEach((m,mi) => {
-    bh += `<tr><td class="name-cell"><span class="name-first">${m.first}</span> <span class="name-last">${m.last}</span><span class="name-initials">${m.initials}</span></td>`;
-    days.forEach(d => {
-      const ds = dk(d), key = ds+"_"+mi, state = availability[key]||null;
-      bh += `<td class="${colCls(d,todayStr)}"><button class="cell-btn ${state||""}" onclick="window.cycleState('${ds}',${mi})">${state?ICONS[state]:""}</button></td>`;
+  hh+="</tr>";
+  document.getElementById("grid-head").innerHTML=hh;
+  let bh="";
+  MEMBERS.forEach((m,mi)=>{
+    const isMe=currentUser===mi;
+    const isLocked=currentUser!==null&&!isMe;
+    let rowCls=isMe?"my-row":isLocked?"locked-row":"";
+    bh+=`<tr class="${rowCls}"><td class="name-cell"><span class="name-first">${m.first}</span> <span class="name-last">${m.last}</span><span class="name-initials">${m.initials}</span></td>`;
+    days.forEach(d=>{
+      const ds=dk(d),key=ds+"_"+mi,state=availability[key]||null;
+      const clickable=!isLocked;
+      bh+=`<td class="${colCls(d,todayStr)}"><button class="cell-btn ${state||""}" ${clickable?`onclick="window.cycleState('${ds}',${mi})"`:"tabindex='-1'"} >${state?ICONS[state]:""}</button></td>`;
     });
-    bh += "</tr>";
+    bh+="</tr>";
   });
-  bh += "<tr class='summary-row'><td class='name-cell'>Dostępnych</td>";
-  days.forEach(d => {
-    const ds = dk(d); let yes = 0;
-    MEMBERS.forEach((_,mi) => { if(availability[ds+"_"+mi]==="yes") yes++; });
-    const pct = Math.round((yes/TOTAL)*100), bc = barClass(yes);
-    bh += `<td class="${colCls(d,todayStr)}"><span class="bar-count ${bc}">${yes}/${TOTAL}</span><div class="bar-wrap"><div class="bar-fill ${bc}" style="width:${pct}%"></div></div></td>`;
+  bh+="<tr class='summary-row'><td class='name-cell'>Dostępnych</td>";
+  days.forEach(d=>{
+    const ds=dk(d);let yes=0;
+    MEMBERS.forEach((_,mi)=>{if(availability[ds+"_"+mi]==="yes")yes++;});
+    const pct=Math.round((yes/TOTAL)*100),bc=barClass(yes);
+    bh+=`<td class="${colCls(d,todayStr)}"><span class="bar-count ${bc}">${yes}/${TOTAL}</span><div class="bar-wrap"><div class="bar-fill ${bc}" style="width:${pct}%"></div></div></td>`;
   });
-  bh += "</tr>";
-  document.getElementById("grid-body").innerHTML = bh;
+  bh+="</tr>";
+  document.getElementById("grid-body").innerHTML=bh;
 }
-window.switchMonth = function(idx) {
-  currentIdx = idx;
-  if(currentIdx<windowStart) windowStart=currentIdx;
-  if(currentIdx>=windowStart+WINDOW_SIZE) windowStart=currentIdx-WINDOW_SIZE+1;
-  render(); window.scrollTo({top:0,behavior:"smooth"});
+window.switchMonth=function(idx){
+  currentIdx=idx;
+  if(currentIdx<windowStart)windowStart=currentIdx;
+  if(currentIdx>=windowStart+WINDOW_SIZE)windowStart=currentIdx-WINDOW_SIZE+1;
+  render();window.scrollTo({top:0,behavior:"smooth"});
 };
-window.shiftWindow = function(dir) { windowStart=Math.max(0,Math.min(windowStart+dir,MONTHS.length-WINDOW_SIZE)); render(); };
-window.cycleState = function(dateStr, mi) {
-  const key = dateStr+"_"+mi, cur = availability[key]||null;
-  const next = STATES[(STATES.indexOf(cur)+1)%STATES.length];
-  set(ref(db,"availability/"+key), next===null?null:next);
+window.shiftWindow=function(dir){windowStart=Math.max(0,Math.min(windowStart+dir,MONTHS.length-WINDOW_SIZE));render();};
+window.cycleState=function(dateStr,mi){
+  if(currentUser!==null&&currentUser!==mi) return;
+  const key=dateStr+"_"+mi,cur=availability[key]||null;
+  const next=STATES[(STATES.indexOf(cur)+1)%STATES.length];
+  set(ref(db,"availability/"+key),next===null?null:next);
 };
-const connDot = document.getElementById("conn-dot");
-const connLabel = document.getElementById("conn-label");
-const loading = document.getElementById("loading");
-let loaded = false;
-onValue(ref(db,"availability"), (snapshot) => {
-  const prev = {...availability};
-  availability = snapshot.val()||{};
-  const allDates = new Set([...Object.keys(prev),...Object.keys(availability)].map(k=>k.split("_")[0]));
-  allDates.forEach(ds => checkConfetti(ds));
+const connDot=document.getElementById("conn-dot");
+const connLabel=document.getElementById("conn-label");
+const loading=document.getElementById("loading");
+let loaded=false;
+onValue(ref(db,"availability"),(snapshot)=>{
+  const prev={...availability};
+  availability=snapshot.val()||{};
+  const allDates=new Set([...Object.keys(prev),...Object.keys(availability)].map(k=>k.split("_")[0]));
+  allDates.forEach(ds=>checkConfetti(ds));
   render();
-  if(!loaded) {
-    loaded=true; loading.classList.add("hidden");
+  if(!loaded){
+    loaded=true;loading.classList.add("hidden");
     setTimeout(()=>loading.remove(),400);
-    connDot.classList.add("live"); connLabel.textContent="Na żywo";
+    connDot.classList.add("live");connLabel.textContent="Na żywo";
+    buildPicker();
+    let saved=null;
+    try{saved=localStorage.getItem("proby_user");}catch(e){}
+    if(saved!==null&&MEMBERS[+saved]){currentUser=+saved;renderBadge();}
+    else{document.getElementById("picker").classList.remove("hidden");}
   }
-}, (error) => { connLabel.textContent="Błąd połączenia"; console.error(error); });
-onValue(ref(db,"comments"), (snapshot) => { comments=snapshot.val()||{}; if(loaded) render(); });
+},(error)=>{connLabel.textContent="Błąd połączenia";console.error(error);});
+onValue(ref(db,"comments"),(snapshot)=>{comments=snapshot.val()||{};if(loaded)render();});
 </script>
 </body>
 </html>
