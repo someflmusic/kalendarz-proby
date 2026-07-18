@@ -59,8 +59,9 @@
   .page { max-width: 100%; padding: 2rem 1.5rem 4rem; }
   .picker-overlay { position: fixed; inset: 0; background: var(--bg); z-index: 400; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 2rem; }
   .picker-overlay.hidden { display: none; }
-  .picker-icon { width: 56px; height: 56px; border-radius: 14px; background: var(--accent); display: flex; align-items: center; justify-content: center; color: white; font-size: 28px; margin-bottom: 1.25rem; }
-  .picker-title { font-size: 22px; font-weight: 700; color: var(--text); margin-bottom: 6px; }
+  .picker-icon { width: 56px; height: 56px; border-radius: 14px; overflow: hidden; margin-bottom: 1.25rem; }
+  .picker-icon img { width: 56px; height: 56px; object-fit: cover; display: block; }
+  .picker-title { font-size: 18px; font-weight: 600; color: var(--text); margin-bottom: 6px; }
   .picker-sub { font-size: 14px; color: var(--text2); margin-bottom: 2rem; text-align: center; }
   .picker-grid { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; max-width: 420px; }
   .picker-btn { padding: 12px 22px; border-radius: var(--radius); border: 0.5px solid var(--border2); background: var(--bg2); color: var(--text); font-size: 15px; font-weight: 500; cursor: pointer; font-family: inherit; transition: background 0.12s, transform 0.1s, border-color 0.12s; }
@@ -72,7 +73,8 @@
   .user-badge-change:hover { opacity: 0.75; }
   .top-bar { display: flex; align-items: flex-start; justify-content: space-between; flex-wrap: wrap; gap: 16px; margin-bottom: 2rem; }
   .brand { display: flex; align-items: center; gap: 12px; }
-  .brand-icon { width: 44px; height: 44px; border-radius: 10px; background: var(--accent); display: flex; align-items: center; justify-content: center; color: white; font-size: 22px; flex-shrink: 0; }
+  .brand-icon { width: 44px; height: 44px; border-radius: 10px; overflow: hidden; flex-shrink: 0; }
+  .brand-icon img { width: 44px; height: 44px; object-fit: cover; display: block; }
   .brand-name { font-size: 12px; color: var(--accent); font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; margin-bottom: 1px; }
   .brand-title { font-size: 20px; font-weight: 600; color: var(--text); }
   .brand-sub { font-size: 13px; color: var(--text2); margin-top: 2px; }
@@ -212,9 +214,9 @@
   <div class="loading-text">Łączenie z bazą danych…</div>
 </div>
 <div class="picker-overlay hidden" id="picker">
-  <div class="brand-icon" style="background:none;padding:0;overflow:hidden;"><img src="brok.png" style="width:44px;height:44px;object-fit:cover;border-radius:10px;display:block;"></div>
-  <div class="picker-title" style="font-size:18px;font-weight:600;">kliknij się</div>
-  <div class="picker-sub">Wybierz swoje imię — będziesz edytować tylko swoją linijkę.</div>
+  <div class="picker-icon"><img src="brok.png" alt="Broken Radio"></div>
+  <div class="picker-title">kliknij się</div>
+  <div class="picker-sub">Będziesz edytować tylko swoją linijkę.</div>
   <div class="picker-grid" id="picker-grid"></div>
 </div>
 <div class="popup-overlay" id="popup-overlay">
@@ -232,7 +234,7 @@
 <div class="page">
   <div class="top-bar">
     <div class="brand">
-      <div class="brand-icon" style="background:none;padding:0;overflow:hidden;"><img src="brok.png" style="width:44px;height:44px;object-fit:cover;border-radius:10px;display:block;"></div>
+      <div class="brand-icon"><img src="brok.png" alt="Broken Radio"></div>
       <div>
         <div class="brand-name">Broken Radio</div>
         <div class="brand-title">Dostępność na próby</div>
