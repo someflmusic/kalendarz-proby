@@ -420,7 +420,7 @@ function render(){
   const{year,month}=MONTHS[currentIdx];
   const days=getDays(year,month);
   const todayStr=dk(new Date());
-  let hh="<tr><th class='name-col'></th>";
+  let hh="<tr><th class='name-col'>Data</th>";
   days.forEach(d=>{
     const dow=d.getDay();
     const isWeekend=dow===0||dow===6,isToday=dk(d)===todayStr,isWeekStart=dow===1&&d.getDate()!==1;
