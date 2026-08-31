@@ -110,6 +110,14 @@
   thead th.weekend-col { background: color-mix(in srgb, var(--bg2) 100%, black 2%); }
   thead th.today-col { background: var(--today-bg) !important; }
   thead th.week-start { border-left: 1.5px solid var(--week-border); }
+  .note-row td { padding-top: 6px; padding-bottom: 6px; border-bottom: 1.5px solid var(--border2); background: var(--bg2) !important; }
+  .note-row td.name-cell { font-size: 11px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; color: var(--text2); background: var(--bg2) !important; }
+  .note-bubble-btn { width: 34px; height: 34px; border-radius: 8px; border: 1.5px solid var(--border2); background: var(--bg); cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 16px; margin: auto; transition: transform 0.12s, box-shadow 0.15s, border-color 0.15s; color: var(--text2); }
+  .note-bubble-btn:hover { transform: scale(1.15); }
+  .note-bubble-btn.has-note { background: #ffffff; border-color: #F5A623; box-shadow: 0 0 0 3px rgba(245,166,35,0.25), 0 2px 6px rgba(245,166,35,0.35); color: #B9770E; }
+  @media (prefers-color-scheme: dark) {
+    .note-bubble-btn.has-note { background: #3a2c0d; border-color: #F5A623; box-shadow: 0 0 0 3px rgba(245,166,35,0.3), 0 2px 8px rgba(245,166,35,0.4); color: #FDD98C; }
+  }
   tbody tr { border-top: 0.5px solid var(--border); }
   td { padding: 4px 3px; }
   td.name-cell { font-size: 13px; padding: 6px 8px 6px 16px; white-space: nowrap; position: sticky; left: 0; z-index: 1; }
@@ -122,40 +130,37 @@
     td.name-cell { min-width: 44px; padding: 6px 4px 6px 8px; }
     thead th.name-col { min-width: 44px; padding-left: 8px; }
   }
-  tbody tr:nth-child(1) td.name-cell, tbody tr:nth-child(1) td.day-cell { background-color: var(--row0); }
-  tbody tr:nth-child(2) td.name-cell, tbody tr:nth-child(2) td.day-cell { background-color: var(--row1); }
-  tbody tr:nth-child(3) td.name-cell, tbody tr:nth-child(3) td.day-cell { background-color: var(--row2); }
-  tbody tr:nth-child(4) td.name-cell, tbody tr:nth-child(4) td.day-cell { background-color: var(--row3); }
-  tbody tr:nth-child(5) td.name-cell, tbody tr:nth-child(5) td.day-cell { background-color: var(--row4); }
-  tbody tr:nth-child(6) td.name-cell, tbody tr:nth-child(6) td.day-cell { background-color: var(--row5); }
-  tbody tr:nth-child(7) td.name-cell, tbody tr:nth-child(7) td.day-cell { background-color: var(--row6); }
-  tbody tr.my-row:nth-child(1) td.name-cell, tbody tr.my-row:nth-child(1) td.day-cell { background-color: var(--row0-active) !important; }
-  tbody tr.my-row:nth-child(2) td.name-cell, tbody tr.my-row:nth-child(2) td.day-cell { background-color: var(--row1-active) !important; }
-  tbody tr.my-row:nth-child(3) td.name-cell, tbody tr.my-row:nth-child(3) td.day-cell { background-color: var(--row2-active) !important; }
-  tbody tr.my-row:nth-child(4) td.name-cell, tbody tr.my-row:nth-child(4) td.day-cell { background-color: var(--row3-active) !important; }
-  tbody tr.my-row:nth-child(5) td.name-cell, tbody tr.my-row:nth-child(5) td.day-cell { background-color: var(--row4-active) !important; }
-  tbody tr.my-row:nth-child(6) td.name-cell, tbody tr.my-row:nth-child(6) td.day-cell { background-color: var(--row5-active) !important; }
-  tbody tr.my-row:nth-child(7) td.name-cell, tbody tr.my-row:nth-child(7) td.day-cell { background-color: var(--row6-active) !important; }
+  tbody tr.data-row:nth-child(2) td.name-cell, tbody tr.data-row:nth-child(2) td.day-cell { background-color: var(--row0); }
+  tbody tr.data-row:nth-child(3) td.name-cell, tbody tr.data-row:nth-child(3) td.day-cell { background-color: var(--row1); }
+  tbody tr.data-row:nth-child(4) td.name-cell, tbody tr.data-row:nth-child(4) td.day-cell { background-color: var(--row2); }
+  tbody tr.data-row:nth-child(5) td.name-cell, tbody tr.data-row:nth-child(5) td.day-cell { background-color: var(--row3); }
+  tbody tr.data-row:nth-child(6) td.name-cell, tbody tr.data-row:nth-child(6) td.day-cell { background-color: var(--row4); }
+  tbody tr.data-row:nth-child(7) td.name-cell, tbody tr.data-row:nth-child(7) td.day-cell { background-color: var(--row5); }
+  tbody tr.data-row:nth-child(8) td.name-cell, tbody tr.data-row:nth-child(8) td.day-cell { background-color: var(--row6); }
+  tbody tr.my-row.data-row:nth-child(2) td.name-cell, tbody tr.my-row.data-row:nth-child(2) td.day-cell { background-color: var(--row0-active) !important; }
+  tbody tr.my-row.data-row:nth-child(3) td.name-cell, tbody tr.my-row.data-row:nth-child(3) td.day-cell { background-color: var(--row1-active) !important; }
+  tbody tr.my-row.data-row:nth-child(4) td.name-cell, tbody tr.my-row.data-row:nth-child(4) td.day-cell { background-color: var(--row2-active) !important; }
+  tbody tr.my-row.data-row:nth-child(5) td.name-cell, tbody tr.my-row.data-row:nth-child(5) td.day-cell { background-color: var(--row3-active) !important; }
+  tbody tr.my-row.data-row:nth-child(6) td.name-cell, tbody tr.my-row.data-row:nth-child(6) td.day-cell { background-color: var(--row4-active) !important; }
+  tbody tr.my-row.data-row:nth-child(7) td.name-cell, tbody tr.my-row.data-row:nth-child(7) td.day-cell { background-color: var(--row5-active) !important; }
+  tbody tr.my-row.data-row:nth-child(8) td.name-cell, tbody tr.my-row.data-row:nth-child(8) td.day-cell { background-color: var(--row6-active) !important; }
   tbody tr.my-row td.name-cell .name-first { color: var(--accent); }
   tbody tr.my-row td.name-cell .name-last  { color: var(--accent); opacity: 0.75; }
   tbody tr.my-row td.name-cell .name-initials { color: var(--accent); }
   tbody tr.locked-row td.day-cell .cell-btn { cursor: not-allowed; }
   td.weekend-col { background-color: var(--weekend-bg); }
-  tbody tr:nth-child(1) td.weekend-col { background-color: color-mix(in srgb, var(--row0) 100%, var(--weekend-bg) 100%); }
-  tbody tr:nth-child(2) td.weekend-col { background-color: color-mix(in srgb, var(--row1) 100%, var(--weekend-bg) 100%); }
-  tbody tr:nth-child(3) td.weekend-col { background-color: color-mix(in srgb, var(--row2) 100%, var(--weekend-bg) 100%); }
-  tbody tr:nth-child(4) td.weekend-col { background-color: color-mix(in srgb, var(--row3) 100%, var(--weekend-bg) 100%); }
-  tbody tr:nth-child(5) td.weekend-col { background-color: color-mix(in srgb, var(--row4) 100%, var(--weekend-bg) 100%); }
-  tbody tr:nth-child(6) td.weekend-col { background-color: color-mix(in srgb, var(--row5) 100%, var(--weekend-bg) 100%); }
-  tbody tr:nth-child(7) td.weekend-col { background-color: color-mix(in srgb, var(--row6) 100%, var(--weekend-bg) 100%); }
+  tbody tr.data-row:nth-child(2) td.weekend-col { background-color: color-mix(in srgb, var(--row0) 100%, var(--weekend-bg) 100%); }
+  tbody tr.data-row:nth-child(3) td.weekend-col { background-color: color-mix(in srgb, var(--row1) 100%, var(--weekend-bg) 100%); }
+  tbody tr.data-row:nth-child(4) td.weekend-col { background-color: color-mix(in srgb, var(--row2) 100%, var(--weekend-bg) 100%); }
+  tbody tr.data-row:nth-child(5) td.weekend-col { background-color: color-mix(in srgb, var(--row3) 100%, var(--weekend-bg) 100%); }
+  tbody tr.data-row:nth-child(6) td.weekend-col { background-color: color-mix(in srgb, var(--row4) 100%, var(--weekend-bg) 100%); }
+  tbody tr.data-row:nth-child(7) td.weekend-col { background-color: color-mix(in srgb, var(--row5) 100%, var(--weekend-bg) 100%); }
+  tbody tr.data-row:nth-child(8) td.weekend-col { background-color: color-mix(in srgb, var(--row6) 100%, var(--weekend-bg) 100%); }
   td.today-col { background-color: var(--today-bg) !important; }
   td.week-start, th.week-start { border-left: 1.5px solid var(--week-border); }
-  .day-head-btn { background: none; border: none; cursor: pointer; padding: 2px 4px 4px; border-radius: 6px; display: flex; flex-direction: column; align-items: center; gap: 1px; width: 100%; transition: background 0.12s; }
-  .day-head-btn:hover { background: rgba(0,0,0,0.05); }
-  @media (prefers-color-scheme: dark) { .day-head-btn:hover { background: rgba(255,255,255,0.07); } }
+  .day-head-btn { background: none; border: none; padding: 2px 4px 4px; border-radius: 6px; display: flex; flex-direction: column; align-items: center; gap: 1px; width: 100%; }
   .day-num { font-size: 13px; font-weight: 500; color: var(--text); display: block; }
   .day-name { font-size: 10px; color: var(--text2); display: block; }
-  .day-comment-dot { font-size: 10px; line-height: 1; display: block; margin-top: 1px; }
   .weekend-col .day-num { color: var(--text2); }
   .today-col .day-num { color: var(--accent); font-weight: 700; }
   .today-col .day-name { color: var(--accent); opacity: 0.8; }
@@ -268,7 +273,7 @@
       <tbody id="grid-body"></tbody>
     </table>
   </div>
-  <p class="hint"><i class="ti ti-users"></i> Zmiany są widoczne dla wszystkich w czasie rzeczywistym. Kliknij datę żeby dodać notatkę.</p>
+  <p class="hint"><i class="ti ti-users"></i> Zmiany są widoczne dla wszystkich w czasie rzeczywistym. Kliknij dymek żeby dodać notatkę.</p>
 </div>
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
@@ -417,20 +422,27 @@ function render(){
   const todayStr=dk(new Date());
   let hh="<tr><th class='name-col'>Członek</th>";
   days.forEach(d=>{
-    const ds=dk(d),dow=d.getDay();
-    const isWeekend=dow===0||dow===6,isToday=ds===todayStr,isWeekStart=dow===1&&d.getDate()!==1;
+    const dow=d.getDay();
+    const isWeekend=dow===0||dow===6,isToday=dk(d)===todayStr,isWeekStart=dow===1&&d.getDate()!==1;
     let cls="";if(isWeekend)cls+=" weekend-col";if(isToday)cls+=" today-col";if(isWeekStart)cls+=" week-start";
-    const hasComment=!!comments[ds];
-    const label=`${d.getDate()} ${MONTH_NAMES_GEN[month]} ${year}`;
-    hh+=`<th class="${cls.trim()}"><button class="day-head-btn" onclick="window.openComment('${ds}','${label}')" title="${hasComment?comments[ds].replace(/"/g,"&quot;"):"Dodaj notatkę"}"><span class="day-num">${d.getDate()}</span><span class="day-name">${DAY_PL[dow]}</span><span class="day-comment-dot">${hasComment?"💬":""}</span></button></th>`;
+    hh+=`<th class="${cls.trim()}"><div class="day-head-btn"><span class="day-num">${d.getDate()}</span><span class="day-name">${DAY_PL[dow]}</span></div></th>`;
   });
   hh+="</tr>";
   document.getElementById("grid-head").innerHTML=hh;
-  let bh="";
+  let bh = "<tr class='note-row'><td class='name-cell'>Notatka</td>";
+  days.forEach(d=>{
+    const ds=dk(d);
+    const label=`${d.getDate()} ${MONTH_NAMES_GEN[month]} ${year}`;
+    const hasComment=!!comments[ds];
+    bh+=`<td class="${colCls(d,todayStr)}"><button class="note-bubble-btn ${hasComment?"has-note":""}" onclick="window.openComment('${ds}','${label}')" title="${hasComment?comments[ds].replace(/"/g,"&quot;"):"Dodaj notatkę"}"><i class="ti ti-message-2"></i></button></td>`;
+  });
+  bh += "</tr>";
   MEMBERS.forEach((m,mi)=>{
     const isMe=currentUser===mi;
     const isLocked=currentUser!==null&&!isMe;
-    let rowCls=isMe?"my-row":isLocked?"locked-row":"";
+    let rowCls="data-row";
+    if(isMe) rowCls+=" my-row";
+    if(isLocked) rowCls+=" locked-row";
     bh+=`<tr class="${rowCls}"><td class="name-cell"><span class="name-first">${m.first}</span> <span class="name-last">${m.last}</span><span class="name-initials">${m.initials}</span></td>`;
     days.forEach(d=>{
       const ds=dk(d),key=ds+"_"+mi,state=availability[key]||null;
